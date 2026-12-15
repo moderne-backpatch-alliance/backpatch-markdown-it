@@ -185,5 +185,10 @@ describe('Pathological sequences speed', () => {
     it('linkify unregistered schemes', async () => {
       await test_pattern('a://'.repeat(70000), { linkify: true })
     })
+
+    it('smartquotes with mismatched opener and closer types', async () => {
+      await test_pattern('"a '.repeat(100000) + "b' ".repeat(100000), { typographer: true })
+      await test_pattern("'a ".repeat(100000) + 'b" '.repeat(100000), { typographer: true })
+    })
   })
 })
