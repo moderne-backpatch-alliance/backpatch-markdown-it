@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 14.1.2-backpatch-00005
+release: 14.1.2-backpatch-00006
 baseline: v14.1.1+backpatch.baseline
 fixes:
   - cve: CVE-2026-48988
@@ -42,12 +42,20 @@ fixes:
     basis: adapted
     artifacts:
       - markdown-it
-    note: "New in this release; upstream's fix in 14.3.3, adapted to 14.1.1. With html enabled, unclosed comments, declarations, processing instructions and CDATA in a paragraph are scanned once."
+    note: "Carried from 14.1.2-backpatch-00005; upstream's fix in 14.3.3, adapted to 14.1.1. With html enabled, unclosed comments, declarations, processing instructions and CDATA in a paragraph are scanned once."
+  - cve: GHSA-jhpg-x5vq-g93g
+    upstream_fix_url: https://github.com/markdown-it/markdown-it/commit/eced6610bcd346f54542ccb307d7fef22958bb14
+    advisory_url: https://github.com/advisories/GHSA-jhpg-x5vq-g93g
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-markdown-it/commit/95eb0f005fb8
+    basis: adapted
+    artifacts:
+      - markdown-it
+    note: "New in this release; upstream's fix in 14.3.4, adapted to 14.1.1. The URLs and titles that repeated link references add to the output are limited to 100000 characters, or the length of the source when that is more. A document whose link and image references add more than 100000 characters of URLs and titles, and more than its own length, now keeps the later references as plain text. Ordinary documents stay far below that."
 tests:
-  commit: 31b9bedc112d57c788a0413ec3d9ec997038daa6
+  commit: 95eb0f005fb8e6208bd1d6b27a8f70d09061c211
   command: rollup, npm pack --ignore-scripts, then mocha in the tested tree with the packed files laid over
   runtime: Node.js v22.16.0, macOS 27.2 arm64
-  report: markdown-it-14.1.2-backpatch-00005-tests.zip
-  report_sha256: 3ed494bf1532043e98eb0a2b594485e04935d2ed082851bd872d4f8aee09579e
+  report: markdown-it-14.1.2-backpatch-00006-tests.zip
+  report_sha256: 68f16c7e8c162b56b7332d8c1528523ed8f3e0e2d84422a6d1a53385cf1b75ec
   result: pass
-  note: "upstream's mocha suite at the tested commit: 943 tests, 943 passed, 0 failed, 0 skipped. The tag ships no lockfile; dev and runtime dependencies are the tag's package.json resolved as of 2026-01-11 (npm install --before). Upstream's test 'verify original source crc' is excluded: it compares a live file of another project with a stored checksum and fails on npmjs's 14.1.1 too. The CVE tests (test/pathological.mjs), with this release's production lines reverted at the tested commit: 35 tests, 34 passed, 1 failed, 0 skipped; with them: 35 tests, 35 passed, 0 failed, 0 skipped. Built with rollup (dist/ from index.mjs and lib/), npm pack --ignore-scripts in a directory named markdown-it, 50 of npmjs's 60 files for 14.1.1 are identical; the rest are dist/index.cjs.js, dist/markdown-it.js, dist/markdown-it.min.js, lib/rules_block/reference.mjs, lib/rules_core/linkify.mjs, lib/rules_core/smartquotes.mjs, lib/rules_inline/html_inline.mjs, lib/rules_inline/linkify.mjs, lib/rules_inline/state_inline.mjs, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
+  note: "upstream's mocha suite at the tested commit: 945 tests, 945 passed, 0 failed, 0 skipped. The tag ships no lockfile; dev and runtime dependencies are the tag's package.json resolved as of 2026-01-11 (npm install --before). Upstream's test 'verify original source crc' is excluded: it compares a live file of another project with a stored checksum and fails on npmjs's 14.1.1 too. The CVE tests (test/misc.mjs), with this release's production lines reverted at the tested commit: 43 tests, 41 passed, 2 failed, 0 skipped; with them: 43 tests, 43 passed, 0 failed, 0 skipped. Built with rollup (dist/ from index.mjs and lib/), npm pack --ignore-scripts in a directory named markdown-it, 47 of npmjs's 60 files for 14.1.1 are identical; the rest are dist/index.cjs.js, dist/markdown-it.js, dist/markdown-it.min.js, lib/rules_block/reference.mjs, lib/rules_core/inline.mjs, lib/rules_core/linkify.mjs, lib/rules_core/smartquotes.mjs, lib/rules_inline/html_inline.mjs, lib/rules_inline/image.mjs, lib/rules_inline/link.mjs, lib/rules_inline/linkify.mjs, lib/rules_inline/state_inline.mjs, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
