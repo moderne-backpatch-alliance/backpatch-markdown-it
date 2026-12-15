@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 14.1.2-backpatch-00001
+baseline: v14.1.1+backpatch.baseline
+fixes:
+  - cve: CVE-2026-48988
+    upstream_fix_url: https://github.com/markdown-it/markdown-it/commit/9ce2087562c45d1e5ddd9f76b990f4b3fbe040e5
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-48988
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-markdown-it/commit/6b7dde3d017c
+    basis: backport
+    artifacts:
+      - markdown-it
+    note: "New in this release; upstream's fix in 14.2.0. Smart quote replacement takes linear time on text with many quotes."
+tests:
+  commit: 6b7dde3d017cc70920d2c9489839d4286cb50d89
+  command: rollup, npm pack --ignore-scripts, then mocha in the tested tree with the packed files laid over
+  runtime: Node.js v22.16.0, macOS 27.2 arm64
+  report: markdown-it-14.1.2-backpatch-00001-tests.zip
+  report_sha256: 87c34076edfbceaba0efd89c31bde0aa19e70f6ed53308517d7eb11556f8673a
+  result: pass
+  note: "upstream's mocha suite at the tested commit: 936 tests, 936 passed, 0 failed, 0 skipped. The tag ships no lockfile; dev and runtime dependencies are the tag's package.json resolved as of 2026-01-11 (npm install --before). Upstream's test 'verify original source crc' is excluded: it compares a live file of another project with a stored checksum and fails on npmjs's 14.1.1 too. The CVE tests (test/pathological.mjs), with this release's production lines reverted at the tested commit: 30 tests, 29 passed, 1 failed, 0 skipped; with them: 30 tests, 30 passed, 0 failed, 0 skipped. Built with rollup (dist/ from index.mjs and lib/), npm pack --ignore-scripts in a directory named markdown-it, 55 of npmjs's 60 files for 14.1.1 are identical; the rest are dist/index.cjs.js, dist/markdown-it.js, dist/markdown-it.min.js, lib/rules_core/smartquotes.mjs, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
