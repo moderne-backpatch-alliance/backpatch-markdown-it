@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 14.1.2-backpatch-00006
+release: 14.1.2-backpatch-00007
 baseline: v14.1.1+backpatch.baseline
 fixes:
   - cve: CVE-2026-48988
@@ -50,12 +50,20 @@ fixes:
     basis: adapted
     artifacts:
       - markdown-it
-    note: "New in this release; upstream's fix in 14.3.4, adapted to 14.1.1. The URLs and titles that repeated link references add to the output are limited to 100000 characters, or the length of the source when that is more. A document whose link and image references add more than 100000 characters of URLs and titles, and more than its own length, now keeps the later references as plain text. Ordinary documents stay far below that."
+    note: "Carried from 14.1.2-backpatch-00006; upstream's fix in 14.3.4, adapted to 14.1.1. The URLs and titles that repeated link references add to the output are limited to 100000 characters, or the length of the source when that is more. A document whose link and image references add more than 100000 characters of URLs and titles, and more than its own length, now keeps the later references as plain text. Ordinary documents stay far below that."
+  - cve: GHSA-j5w4-mvg7-mr9m
+    upstream_fix_url: https://github.com/markdown-it/markdown-it/commit/90f2d797656895648de8c7673155c5b3192672a0
+    advisory_url: https://github.com/advisories/GHSA-j5w4-mvg7-mr9m
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-markdown-it/commit/ba0ad335bd43
+    basis: backport
+    artifacts:
+      - markdown-it
+    note: "New in this release; upstream's fix in 14.3.4. Only a space, tab or line break separates the parts of an HTML tag, so a tag with other Unicode spaces no longer takes exponential time. You are affected only with `html: true` or the `commonmark` preset. A tag whose parts are separated by other whitespace, such as a no-break space, is now text instead of HTML, as CommonMark says."
 tests:
-  commit: 95eb0f005fb8e6208bd1d6b27a8f70d09061c211
+  commit: ba0ad335bd43f79abf7e1493eba6ef339cb27ce6
   command: rollup, npm pack --ignore-scripts, then mocha in the tested tree with the packed files laid over
   runtime: Node.js v22.16.0, macOS 27.2 arm64
-  report: markdown-it-14.1.2-backpatch-00006-tests.zip
-  report_sha256: 68f16c7e8c162b56b7332d8c1528523ed8f3e0e2d84422a6d1a53385cf1b75ec
+  report: markdown-it-14.1.2-backpatch-00007-tests.zip
+  report_sha256: 3ae287b60fc3eaf5cfdaa2e2d0697a6d916359cb905a483ecab9ade908b753e4
   result: pass
-  note: "upstream's mocha suite at the tested commit: 945 tests, 945 passed, 0 failed, 0 skipped. The tag ships no lockfile; dev and runtime dependencies are the tag's package.json resolved as of 2026-01-11 (npm install --before). Upstream's test 'verify original source crc' is excluded: it compares a live file of another project with a stored checksum and fails on npmjs's 14.1.1 too. The CVE tests (test/misc.mjs), with this release's production lines reverted at the tested commit: 43 tests, 41 passed, 2 failed, 0 skipped; with them: 43 tests, 43 passed, 0 failed, 0 skipped. Built with rollup (dist/ from index.mjs and lib/), npm pack --ignore-scripts in a directory named markdown-it, 47 of npmjs's 60 files for 14.1.1 are identical; the rest are dist/index.cjs.js, dist/markdown-it.js, dist/markdown-it.min.js, lib/rules_block/reference.mjs, lib/rules_core/inline.mjs, lib/rules_core/linkify.mjs, lib/rules_core/smartquotes.mjs, lib/rules_inline/html_inline.mjs, lib/rules_inline/image.mjs, lib/rules_inline/link.mjs, lib/rules_inline/linkify.mjs, lib/rules_inline/state_inline.mjs, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
+  note: "upstream's mocha suite at the tested commit: 946 tests, 946 passed, 0 failed, 0 skipped. The tag ships no lockfile; dev and runtime dependencies are the tag's package.json resolved as of 2026-01-11 (npm install --before). Upstream's test 'verify original source crc' is excluded: it compares a live file of another project with a stored checksum and fails on npmjs's 14.1.1 too. The CVE tests (test/pathological.mjs), with this release's production lines reverted at the tested commit: 36 tests, 35 passed, 1 failed, 0 skipped; with them: 36 tests, 36 passed, 0 failed, 0 skipped. Built with rollup (dist/ from index.mjs and lib/), npm pack --ignore-scripts in a directory named markdown-it, 46 of npmjs's 60 files for 14.1.1 are identical; the rest are dist/index.cjs.js, dist/markdown-it.js, dist/markdown-it.min.js, lib/common/html_re.mjs, lib/rules_block/reference.mjs, lib/rules_core/inline.mjs, lib/rules_core/linkify.mjs, lib/rules_core/smartquotes.mjs, lib/rules_inline/html_inline.mjs, lib/rules_inline/image.mjs, lib/rules_inline/link.mjs, lib/rules_inline/linkify.mjs, lib/rules_inline/state_inline.mjs, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
