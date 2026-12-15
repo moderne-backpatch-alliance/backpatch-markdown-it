@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 14.1.2-backpatch-00002
+release: 14.1.2-backpatch-00003
 baseline: v14.1.1+backpatch.baseline
 fixes:
   - cve: CVE-2026-48988
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - markdown-it
-    note: "New in this release; upstream's fix in 14.3.1, adapted to 14.1.1. Linkify takes linear time on text with many links or scheme-like prefixes."
+    note: "Carried from 14.1.2-backpatch-00002; upstream's fix in 14.3.1, adapted to 14.1.1. Linkify takes linear time on text with many links or scheme-like prefixes."
+  - cve: CVE-2026-111759
+    upstream_fix_url: https://github.com/markdown-it/markdown-it/commit/daf5a3c32303e5d9de01b12eeb725fb5990b8162
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-111759
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-markdown-it/commit/11050bddb2c5
+    basis: backport
+    artifacts:
+      - markdown-it
+    note: "New in this release; upstream's fix in 14.3.2. Smart quote matching no longer rescans every open quote of the other type, and keeps at most 1000 open quotes per block."
 tests:
-  commit: 18e4a8ea400adcc1cf0e36cf859c871c006fc774
+  commit: 11050bddb2c58bb0a381bc5ccb0bf19b57afc954
   command: rollup, npm pack --ignore-scripts, then mocha in the tested tree with the packed files laid over
   runtime: Node.js v22.16.0, macOS 27.2 arm64
-  report: markdown-it-14.1.2-backpatch-00002-tests.zip
-  report_sha256: 69f55b0bb6b11dfcbb4fb807d2e54c2baac893407f8d27621ad0f4bfcdbef2a3
+  report: markdown-it-14.1.2-backpatch-00003-tests.zip
+  report_sha256: 12859582ed887e38c989b5089f7d39736c7b4ec1fda85aacde200f80699e22aa
   result: pass
-  note: "upstream's mocha suite at the tested commit: 938 tests, 938 passed, 0 failed, 0 skipped. The tag ships no lockfile; dev and runtime dependencies are the tag's package.json resolved as of 2026-01-11 (npm install --before). Upstream's test 'verify original source crc' is excluded: it compares a live file of another project with a stored checksum and fails on npmjs's 14.1.1 too. The CVE tests (test/pathological.mjs), with this release's production lines reverted at the tested commit: 32 tests, 30 passed, 2 failed, 0 skipped; with them: 32 tests, 32 passed, 0 failed, 0 skipped. Built with rollup (dist/ from index.mjs and lib/), npm pack --ignore-scripts in a directory named markdown-it, 53 of npmjs's 60 files for 14.1.1 are identical; the rest are dist/index.cjs.js, dist/markdown-it.js, dist/markdown-it.min.js, lib/rules_core/linkify.mjs, lib/rules_core/smartquotes.mjs, lib/rules_inline/linkify.mjs, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
+  note: "upstream's mocha suite at the tested commit: 939 tests, 939 passed, 0 failed, 0 skipped. The tag ships no lockfile; dev and runtime dependencies are the tag's package.json resolved as of 2026-01-11 (npm install --before). Upstream's test 'verify original source crc' is excluded: it compares a live file of another project with a stored checksum and fails on npmjs's 14.1.1 too. The CVE tests (test/pathological.mjs), with this release's production lines reverted at the tested commit: 33 tests, 32 passed, 1 failed, 0 skipped; with them: 33 tests, 33 passed, 0 failed, 0 skipped. Built with rollup (dist/ from index.mjs and lib/), npm pack --ignore-scripts in a directory named markdown-it, 53 of npmjs's 60 files for 14.1.1 are identical; the rest are dist/index.cjs.js, dist/markdown-it.js, dist/markdown-it.min.js, lib/rules_core/linkify.mjs, lib/rules_core/smartquotes.mjs, lib/rules_inline/linkify.mjs, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
