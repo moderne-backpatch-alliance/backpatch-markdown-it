@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 14.1.2-backpatch-00004
+release: 14.1.2-backpatch-00005
 baseline: v14.1.1+backpatch.baseline
 fixes:
   - cve: CVE-2026-48988
@@ -34,12 +34,20 @@ fixes:
     basis: adapted
     artifacts:
       - markdown-it
-    note: "New in this release; upstream's fix in 14.3.3, adapted to 14.1.1. Link reference definitions over many lines are parsed in linear time; labels are limited to 999 characters as in CommonMark."
+    note: "Carried from 14.1.2-backpatch-00004; upstream's fix in 14.3.3, adapted to 14.1.1. Link reference definitions over many lines are parsed in linear time; labels are limited to 999 characters as in CommonMark."
+  - cve: CVE-2026-111766
+    upstream_fix_url: https://github.com/markdown-it/markdown-it/commit/d99f48839d37af6fd8a2617516c43dab90755503
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-111766
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-markdown-it/commit/31b9bedc112d
+    basis: adapted
+    artifacts:
+      - markdown-it
+    note: "New in this release; upstream's fix in 14.3.3, adapted to 14.1.1. With html enabled, unclosed comments, declarations, processing instructions and CDATA in a paragraph are scanned once."
 tests:
-  commit: dc6ac28624e1e83f3fdf99d8ac992bf5701483de
+  commit: 31b9bedc112d57c788a0413ec3d9ec997038daa6
   command: rollup, npm pack --ignore-scripts, then mocha in the tested tree with the packed files laid over
   runtime: Node.js v22.16.0, macOS 27.2 arm64
-  report: markdown-it-14.1.2-backpatch-00004-tests.zip
-  report_sha256: 19743814eec2453e0d6b2b0f8c6a33bd3c8155508debc85426fc4b827811bb57
+  report: markdown-it-14.1.2-backpatch-00005-tests.zip
+  report_sha256: 3ed494bf1532043e98eb0a2b594485e04935d2ed082851bd872d4f8aee09579e
   result: pass
-  note: "upstream's mocha suite at the tested commit: 943 tests, 943 passed, 0 failed, 0 skipped. The tag ships no lockfile; dev and runtime dependencies are the tag's package.json resolved as of 2026-01-11 (npm install --before). Upstream's test 'verify original source crc' is excluded: it compares a live file of another project with a stored checksum and fails on npmjs's 14.1.1 too. The CVE tests (test/misc.mjs test/pathological.mjs), with this release's production lines reverted at the tested commit: 76 tests, 72 passed, 4 failed, 0 skipped; with them: 76 tests, 76 passed, 0 failed, 0 skipped. Built with rollup (dist/ from index.mjs and lib/), npm pack --ignore-scripts in a directory named markdown-it, 52 of npmjs's 60 files for 14.1.1 are identical; the rest are dist/index.cjs.js, dist/markdown-it.js, dist/markdown-it.min.js, lib/rules_block/reference.mjs, lib/rules_core/linkify.mjs, lib/rules_core/smartquotes.mjs, lib/rules_inline/linkify.mjs, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
+  note: "upstream's mocha suite at the tested commit: 943 tests, 943 passed, 0 failed, 0 skipped. The tag ships no lockfile; dev and runtime dependencies are the tag's package.json resolved as of 2026-01-11 (npm install --before). Upstream's test 'verify original source crc' is excluded: it compares a live file of another project with a stored checksum and fails on npmjs's 14.1.1 too. The CVE tests (test/pathological.mjs), with this release's production lines reverted at the tested commit: 35 tests, 34 passed, 1 failed, 0 skipped; with them: 35 tests, 35 passed, 0 failed, 0 skipped. Built with rollup (dist/ from index.mjs and lib/), npm pack --ignore-scripts in a directory named markdown-it, 50 of npmjs's 60 files for 14.1.1 are identical; the rest are dist/index.cjs.js, dist/markdown-it.js, dist/markdown-it.min.js, lib/rules_block/reference.mjs, lib/rules_core/linkify.mjs, lib/rules_core/smartquotes.mjs, lib/rules_inline/html_inline.mjs, lib/rules_inline/linkify.mjs, lib/rules_inline/state_inline.mjs, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
